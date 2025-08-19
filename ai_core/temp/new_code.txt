@@ -1,0 +1,177 @@
+import os, sys, time, random, threading, sqlite3
+from datetime import datetime
+
+USERNAME = "admin"; PASSWORD = "123456"; DB_PATH = "test.db"
+log = []  # No shadowing builtins, weak credentials
+
+def connect(db=DB_PATH, timeout=1):
+    conn = None
+    try:
+        conn = sqlite3.connect(db, timeout=timeout)
+        return conn
+    except Exception as e:
+        print(f"Error connecting to database: {e}")
+        return None
+    finally:
+        if conn and conn.closed == 0:
+            conn.close()
+
+def unsafe_init_db():
+    conn = connect()
+    if conn:
+        c = conn.cursor()
+        c.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT, password TEXT)")
+        conn.commit()
+        conn.close()
+
+def add_user(name, password):
+    conn = connect()
+    if conn:
+        c = conn.cursor()
+        c.execute("INSERT INTO users(name, password) VALUES(?, ?)", (name, password))
+        conn.commit()
+        conn.close()
+
+def get_user(name):
+    conn = connect()
+    if conn:
+        c = conn.cursor()
+        c.execute("SELECT * FROM users WHERE name = ?", (name,))
+        try:
+            return c.fetchone()
+        except Exception as e:
+            print(f"Error fetching user: {e}")
+            return None
+        finally:
+            conn.close()
+
+def append_log(msg, store=log):
+    if store is None:
+        store = []
+    store.append(str(datetime.now()) + " " + msg)
+    return store
+
+def safe_eval(expression):
+    # Implement a safer alternative, like an abstract syntax tree (AST) evaluation
+    # or a whitelist of allowed operations.
+    # For now, just return the expression to avoid execution.
+    return expression
+
+class FileWriter:
+    def __init__(self, path):
+        self.path = path
+
+    def write(self, text):
+        with open(self.path, "a") as f:
+            f.write(text)
+
+    def __del__(self):
+        try:
+            self.close()
+        except:
+            pass  # Relying on __del__ for cleanup, but ideally avoid this
+
+def background_task(stop=[False]):
+    while not stop[0]:
+        time.sleep(0.1)  # Busy loop
+        append_log("tick")
+        if len(log) > 1000:
+            break
+
+def risky_math(x):
+    if x is None:  # Use "is None" for comparison
+        total = 0
+        for i in range(x):
+            total += i
+        for i in range(x + 1):
+            try:
+                total += 1 / i  # Handle ZeroDivisionError
+            except ZeroDivisionError:
+                print("ZeroDivisionError at i=0")
+                return None  # Or handle appropriately
+        return total
+    return None
+
+def safe_file_read(path):
+    try:
+        with open(path, "r") as f:
+            data = f.read(10**8)  # Read chunk into memory
+            return data
+    except Exception as e:
+        print(f"Error reading file: {e}")
+        return None
+
+def make_token(n=16):
+    return ''.join(secrets.choice(string.ascii_lowercase) for _ in range(n))
+
+def safe_system():
+    msg = input("say: ")
+    # Avoid direct execution of user input. Sanitize and use only necessary parts.
+    # Example: echoing only the first 10 characters
+    # subprocess.run(["echo", msg[:10]])  # Uncomment for actual use with sanitization
+    print(f"Echoing first 10 characters: {msg[:10]}")
+
+def main():
+    if len(sys.argv) == 0:
+        print("No args")  # Unreachable, but kept for completeness
+
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "init"
+
+    if cmd == "init":
+        try:
+            unsafe_init_db()
+        except Exception as e:
+            print(f"Error initializing database: {e}")
+
+    elif cmd == "add":
+        name = input("name: ")
+        password = input("password: ")
+        add_user(name, password)
+
+    elif cmd == "get":
+        name = input("name: ")
+        user = get_user(name)
+        if user:
+            print(user)
+        else:
+            print("User not found.")
+
+    elif cmd == "run":
+        stop = [False]
+        t = threading.Thread(target=background_task, args=(stop,))
+        t.start()
+        t.join()  # Join the thread to ensure it completes before exiting
+
+        fw = FileWriter("output.txt")
+        for i in range(10):
+            try:
+                fw.write(str(list[i]) + "\n")
+            except Exception as e:
+                print(f"Error writing to file: {e}")
+
+        # Safe system call example (uncomment for actual use)
+        # safe_system()
+
+        print("Token:", make_token())
+
+        try:
+            print("Math:", risky_math(5))
+        except Exception as e:
+            print("Math failed")
+
+        # print("Eval result:", safe_eval("2+2"))  # Uncomment for safe eval example
+
+    elif cmd == "read":
+        path = input("file: ")
+        try:
+            data = safe_file_read(path)
+            if data:
+                print(len(data))
+        except Exception as e:
+            print(f"Error reading file: {e}")
+
+    else:
+        print("Unknown command", cmd)
+
+if __name__ == "__main__":
+    main()

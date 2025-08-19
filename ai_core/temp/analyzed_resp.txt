@@ -1,0 +1,147 @@
+1. **SQL INJECTION**
+    LEVEL: CRITICAL
+    FIX: The `add_user` and `get_user` functions are vulnerable to SQL injection due to direct user input being used in SQL queries without proper sanitization. Use parameterized queries or prepared statements to prevent this.
+    CODE:
+    ```python
+    def add_user(name, password):
+        conn = connect()
+        c = conn.cursor()
+        c.execute("INSERT INTO users(name, password) VALUES(?, ?)", (name, password))
+        conn.commit()
+        conn.close()
+
+    def get_user(name):
+        conn = connect()
+        c = conn.cursor()
+        c.execute("SELECT * FROM users WHERE name = ?", (name,))
+        try:
+            return c.fetchone()
+        except:
+            return None
+        finally:
+            conn.close()
+    ```
+
+2. **COMMAND INJECTION**
+    LEVEL: CRITICAL
+    FIX: The `dangerous_system` function executes a system command with user input, which can lead to command injection. Avoid using `os.system` with user input. Instead, use safer alternatives like the `subprocess` module with proper input sanitization.
+    CODE:
+    ```python
+    import subprocess
+
+    def dangerous_system():
+        msg = input("say: ")
+        # Avoid direct execution of user input. Sanitize and use only necessary parts.
+        # Example: echoing only the first 10 characters
+        subprocess.run(["echo", msg[:10]])
+    ```
+
+3. **UNSAFE DATABASE CONNECTION**
+    LEVEL: WARNING
+    FIX: The `connect` function does not close the database connection if an exception occurs. Always ensure connections are closed properly, even in case of errors.
+    CODE:
+    ```python
+    def connect(db=DB_PATH, timeout=1):
+        conn = None
+        try:
+            conn = sqlite3.connect(db, timeout=timeout)
+            return conn
+        except Exception as e:
+            print(f"Error connecting to database: {e}")
+            return None
+        finally:
+            if conn and conn.closed == 0:
+                conn.close()
+    ```
+
+4. **UNSAFE FILE HANDLING**
+    LEVEL: CRITICAL
+    FIX: The `broken_file_read` function reads a large chunk of data from a file without closing it, leading to resource leaks. Always ensure files are properly closed after use.
+    CODE:
+    ```python
+    def safe_file_read(path):
+        try:
+            with open(path, "r") as f:
+                data = f.read(10**8)  # read chunk into memory
+            return data
+        except Exception as e:
+            print(f"Error reading file: {e}")
+            return None
+    ```
+
+5. **PREDICTABLE TOKEN GENERATION**
+    LEVEL: SUGGESTION
+    FIX: The `make_token` function uses a predictable seed (current time) for generating tokens, making them vulnerable to prediction attacks. Use a cryptographically secure pseudorandom number generator (CSPRNG) instead.
+    CODE:
+    ```python
+    import os
+    import secrets
+
+    def make_token(n=16):
+        return ''.join(secrets.choice(string.ascii_lowercase) for _ in range(n))
+    ```
+
+6. **UNHANDLED EXCEPTIONS**
+    LEVEL: SUGGESTION
+    FIX: The `main` function catches all exceptions during database initialization and user addition without logging or proper error handling. Always log exceptions and handle them appropriately.
+    CODE:
+    ```python
+    def main():
+        # ...
+        if cmd == "init":
+            try:
+                unsafe_init_db()
+            except Exception as e:
+                print(f"Error initializing database: {e}")
+        # ...
+    ```
+
+7. **UNSAFE THREAD CREATION**
+    LEVEL: SUGGESTION
+    FIX: The `main` function starts a background task thread without joining it, which can lead to the program exiting before the thread completes. Always join threads to ensure proper cleanup and program termination.
+    CODE:
+    ```python
+    def main():
+        # ...
+        elif cmd == "run":
+            t = threading.Thread(target=background_task)
+            t.start()
+            t.join()  # Join the thread to ensure it completes before exiting
+    ```
+
+8. **UNSAFE LOG APPENDING**
+    LEVEL: SUGGESTION
+    FIX: The `append_log` function modifies a shared mutable default argument, which can lead to unexpected behavior. Instead, use non-mutable default arguments or pass the list as an explicit argument.
+    CODE:
+    ```python
+    def append_log(msg, store=None):
+        if store is None:
+            store = []
+        store.append(str(datetime.now()) + " " + msg)
+        return store
+    ```
+
+9. **INSECURE EVALUATION**
+    LEVEL: CRITICAL
+    FIX: The `insecure_eval` function evaluates arbitrary user-provided Python code, which can lead to code execution and severe security vulnerabilities. Avoid using `eval` with user input.
+    CODE:
+    ```python
+    def safe_eval(expression):
+        # Implement a safer alternative, like an abstract syntax tree (AST) evaluation
+        # or a whitelist of allowed operations.
+        pass
+    ```
+
+10. **UNSAFE FILE WRITER**
+    LEVEL: CRITICAL
+    FIX: The `FileWriter` class does not use a context manager, which can lead to resource leaks if exceptions occur. Always use context managers (`with` statement) for file handling.
+    CODE:
+    ```python
+    class FileWriter:
+        def __init__(self, path):
+            self.path = path
+
+        def write(self, text):
+            with open(self.path, "a") as f:
+                f.write(text)
+    ```

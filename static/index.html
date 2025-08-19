@@ -1,0 +1,343 @@
+<html>
+<head>
+  <title>Green Code Agent</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="blobs" aria-hidden="true">
+    <div class="blob cyan"></div>
+    <div class="blob violet"></div>
+    <div class="blob fuchsia"></div>
+  </div>
+
+  <div class="header-container">
+    <h1>GREEN CODE AGENT</h1> 
+    <ul class="nav-menu">
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+  </div>
+
+  <div class="header-wrapper-2">
+    <div class="header-2">
+      <h1>DASHBOARD</h1>
+    </div>
+  </div>
+
+  <!-- URL input -->
+  <div class="url-input-wrapper" style="text-align:center; margin:20px 0;">
+    <input type="text" id="url-input" placeholder="Enter URL..." style="width:60%; padding:10px; font-size:16px;">
+  </div>
+
+  <div class="conatiner-wrapper">
+    <div class="container-st">
+      <!-- Percy -->
+      <div class="container-1">
+        <div class="container-head">Percy</div>
+        <div class="results-container" id="percy-results">
+          <div class="loader-wrapper">
+            <div class="loader" id="percy-loader">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><radialGradient id="a4" cx=".66" fx=".66" cy=".3125" fy=".3125" gradientTransform="scale(1.5)"><stop offset="0" stop-color="#FFFFFA"></stop><stop offset=".3" stop-color="#FFFFFA" stop-opacity=".9"></stop><stop offset=".6" stop-color="#FFFFFA" stop-opacity=".6"></stop><stop offset=".8" stop-color="#FFFFFA" stop-opacity=".3"></stop><stop offset="1" stop-color="#FFFFFA" stop-opacity="0"></stop></radialGradient><circle transform-origin="center" fill="none" stroke="url(#a4)" stroke-width="21" stroke-linecap="round" stroke-dasharray="200 1000" stroke-dashoffset="0" cx="100" cy="100" r="70"><animateTransform type="rotate" attributeName="transform" calcMode="spline" dur="2" values="360;0" keyTimes="0;1" keySplines="0 0 1 1" repeatCount="indefinite"></animateTransform></circle><circle transform-origin="center" fill="none" opacity=".2" stroke="#FFFFFA" stroke-width="21" stroke-linecap="round" cx="100" cy="100" r="70"></circle></svg>
+            </div>
+            <div class="loader-text" id="percy-status" aria-live="polite">Waiting for user....</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sarah -->
+      <div class="container-2">
+        <div class="container-head">Sarah</div>
+        <div class="results-container" id="sarah-results">
+          <div class="loader-wrapper">
+            <div class="loader" id="sarah-loader">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><radialGradient id="a4" cx=".66" fx=".66" cy=".3125" fy=".3125" gradientTransform="scale(1.5)"><stop offset="0" stop-color="#FFFFFA"></stop><stop offset=".3" stop-color="#FFFFFA" stop-opacity=".9"></stop><stop offset=".6" stop-color="#FFFFFA" stop-opacity=".6"></stop><stop offset=".8" stop-color="#FFFFFA" stop-opacity=".3"></stop><stop offset="1" stop-color="#FFFFFA" stop-opacity="0"></stop></radialGradient><circle transform-origin="center" fill="none" stroke="url(#a4)" stroke-width="21" stroke-linecap="round" stroke-dasharray="200 1000" stroke-dashoffset="0" cx="100" cy="100" r="70"><animateTransform type="rotate" attributeName="transform" calcMode="spline" dur="2" values="360;0" keyTimes="0;1" keySplines="0 0 1 1" repeatCount="indefinite"></animateTransform></circle><circle transform-origin="center" fill="none" opacity=".2" stroke="#FFFFFA" stroke-width="21" stroke-linecap="round" cx="100" cy="100" r="70"></circle></svg>
+            </div>
+            <div class="loader-text" id="sarah-status" aria-live="polite">Waiting For Percy's Response...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Oscar -->
+      <div class="container-3">                
+        <div class="container-head">Oscar</div>
+        <div class="results-container" id="oscar-results">
+          <div class="loader-wrapper">
+            <div class="loader" id="oscar-loader">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><radialGradient id="a4" cx=".66" fx=".66" cy=".3125" fy=".3125" gradientTransform="scale(1.5)"><stop offset="0" stop-color="#FFFFFA"></stop><stop offset=".3" stop-color="#FFFFFA" stop-opacity=".9"></stop><stop offset=".6" stop-color="#FFFFFA" stop-opacity=".6"></stop><stop offset=".8" stop-color="#FFFFFA" stop-opacity=".3"></stop><stop offset="1" stop-color="#FFFFFA" stop-opacity="0"></stop></radialGradient><circle transform-origin="center" fill="none" stroke="url(#a4)" stroke-width="21" stroke-linecap="round" stroke-dasharray="200 1000" stroke-dashoffset="0" cx="100" cy="100" r="70"><animateTransform type="rotate" attributeName="transform" calcMode="spline" dur="2" values="360;0" keyTimes="0;1" keySplines="0 0 1 1" repeatCount="indefinite"></animateTransform></circle><circle transform-origin="center" fill="none" opacity=".2" stroke="#FFFFFA" stroke-width="21" stroke-linecap="round" cx="100" cy="100" r="70"></circle></svg>
+            </div>
+            <div class="loader-text" id="oscar-status" aria-live="polite">Waiting For Sarah's Response...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCAN Button -->
+  <div class="scan-btn" style="text-align:center; margin:20px 0;">
+    <button onclick="runPercy()" style="padding:10px 20px; font-size:16px;">SCAN</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+
+async function runPercy() {
+  const loader = document.getElementById('percy-loader');
+  const status = document.getElementById('percy-status');
+  const results = document.getElementById('percy-results');
+
+loader.style.display = 'block';
+status.style.display = 'block';
+const url = document.getElementById('url-input').value.trim();
+if (!url) {
+      results.innerHTML = '<div style="opacity:.85">Please enter a URL.</div>';
+      return;
+    }
+
+  const report = url; // url from textfield
+
+  try {
+    document.getElementById("percy-status").innerText = "Processing your Request";
+    const res = await fetch('/api/percy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ raw_text: report })
+    });
+    const data = await res.json();
+    const issues = data.issues || [];
+    loader.style.display = 'none';
+    status.style.display = 'none';
+    runSarah(issues);
+    for (let i = 0; i < issues.length; i++) {
+      // add spacing between issues (except before the first)
+      if (i > 0) {
+        results.appendChild(document.createElement('div')).className = 'issue-sep';
+      }
+      await renderIssueTyping(results, issues[i]);
+    }
+    
+    
+  } catch (e) {
+    console.error(e);
+    results.innerHTML = `<div style="opacity:.85">Failed to load report.</div>`;
+  } 
+}
+
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function scrollToBottom(scroller) {
+  if (!scroller) return;
+  scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+}
+
+// types text word-by-word and auto-scrolls as it goes
+async function typeWords(targetEl, text, wpm = 420, scroller = null) {
+  const chars = text.split("");  // type character by character
+  const delay = Math.max(5, Math.round(60000 / wpm / 5));
+  for (let i = 0; i < chars.length; i++) {
+    targetEl.textContent += chars[i];
+    if (scroller) scrollToBottom(scroller);
+    await wait(delay);
+  }
+}
+function splitFixToBullets(fixText) {
+  const raw = String(fixText || '').trim();
+  if (!raw) return [];
+  return raw
+    .split(/\r?\n|;\s+|\. (?=[A-Z(])/g)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;');
+}
+
+function levelEmoji(level) {
+  const L = (level || '').toUpperCase();
+  if (L.includes('CRITICAL')) return '🔴';
+  if (L.includes('HIGH'))     return '🟠';
+  if (L.includes('WARNING') || L.includes('MEDIUM')) return '🟡';
+  if (L.includes('LOW') || L.includes('INFO'))       return '🟢';
+  return '⚪';
+}
+
+async function renderIssueTyping(container, issue) {
+  const emoji = levelEmoji(issue.level);
+  const fixes = splitFixToBullets(issue.fix);
+
+  // CATEGORY heading (big + bold)
+  const categoryEl = document.createElement('div');
+  categoryEl.className = 'issue-category';
+  categoryEl.innerHTML = `<strong>${escapeHtml(issue.type || 'UNKNOWN ISSUE')}</strong>`;
+  container.appendChild(categoryEl);
+  scrollToBottom(container);
+
+  // LEVEL heading (smaller + bold with emoji)
+  const levelEl = document.createElement('div');
+  levelEl.className = 'issue-level';
+  levelEl.innerHTML = `<strong>${emoji} LEVEL: ${escapeHtml(issue.level || 'UNKNOWN')}</strong>`;
+  container.appendChild(levelEl);
+  scrollToBottom(container);
+
+  // small gap
+  container.appendChild(document.createElement('div')).className = 'section-sep';
+
+  // Bulleted list of fixes
+  const ul = document.createElement('ul');
+  ul.className = 'bullets';
+  container.appendChild(ul);
+
+  for (let i = 0; i < fixes.length; i++) {
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    li.appendChild(span);
+    ul.appendChild(li);
+    await typeWords(span, fixes[i], 900, container);
+  }
+
+  // Code section (if any)
+  const code = String(issue.code || '').trim();
+  if (code && code.toLowerCase() !== 'none') {
+    container.appendChild(document.createElement('div')).className = 'section-sep';
+
+    const codeTitle = document.createElement('div');
+    codeTitle.className = 'code-title';
+    codeTitle.textContent = 'Code';
+    container.appendChild(codeTitle);
+    scrollToBottom(container);
+
+    const pre = document.createElement('pre');
+    pre.className = 'code-block';
+    pre.innerHTML = `<code></code>`;
+    container.appendChild(pre);
+
+    const codeEl = pre.querySelector('code');
+    await typeWords(codeEl, code, 900, container);
+
+    // Optional copy button
+    const copyBtn = document.createElement('button');
+    copyBtn.className = 'copy-btn';
+    copyBtn.textContent = 'Copy';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => (copyBtn.textContent = 'Copy'), 1200);
+      } catch {}
+    });
+    codeTitle.appendChild(copyBtn);
+    scrollToBottom(container);
+  }
+}
+
+function collectCodeFromIssues(issues) {
+  // join all issue.code that are not empty/None
+  const chunks = [];
+  for (const it of issues) {
+    const code = String(it.code || '').trim();
+    if (code && code.toLowerCase() !== 'none') {
+      chunks.push(code);
+    }
+  }
+  return chunks.join('\n\n');
+}
+
+
+async function runSarah(issues) {
+
+const loader1 = document.getElementById('sarah-loader');
+const status1 = document.getElementById('sarah-status');
+const mount = document.getElementById('sarah-results');
+
+loader1.style.display = 'block';
+status1.style.display = 'block';
+
+
+  const codeInput = collectCodeFromIssues(issues);
+  if (!codeInput) {
+    mount.textContent = 'No code to sanitize.';
+    return;
+  }
+
+  let sanitized = '';
+  try {
+    document.getElementById("sarah-status").innerText = "Processing your Request";
+    const res = await fetch('/api/sarah');  // GET, no payload
+    const data = await res.json();
+    sanitized = String((data && (data.code || data.result || '')) || '').trim();
+      loader1.style.display = 'none';
+      status1.style.display = 'none';
+    runOverview();
+  } catch (e) {
+    console.error(e);
+    mount.textContent = 'Failed to sanitize code.';
+    return;
+  }
+  // loader.style.display = 'none';
+  // status.style.display = 'none';
+  // render output
+  const title = document.createElement('div');
+  title.className = 'terminal-title';
+  title.textContent = 'Sanitized Code';
+  mount.appendChild(title);
+
+  const pre = document.createElement('pre');
+  pre.className = 'terminal-block';
+  pre.innerHTML = '<code></code>';
+  mount.appendChild(pre);
+
+  const codeEl = pre.querySelector('code');
+  await typeWords(codeEl, sanitized || '// (empty)', 800, mount);
+}
+
+async function typeMarkdown(rawMarkdown, containerId, delay = 30) {
+    const parsedHTML = marked.parse(rawMarkdown);
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = parsedHTML;
+    const htmlString = tempDiv.innerHTML;
+    for (let i = 0; i < htmlString.length; i++) {
+        container.innerHTML = htmlString.slice(0, i + 1);
+        await new Promise(r => setTimeout(r, delay));
+    }
+}
+
+async function runOverview() {
+  const container = document.getElementById('oscar-results');
+  const loader2 = document.getElementById('oscar-loader');
+  const status2 = document.getElementById('oscar-status');
+//   const results = document.getElementById('oscar-results');
+
+loader2.style.display = 'block';
+status2.style.display = 'block';
+
+  try {
+    document.getElementById("oscar-status").innerText = "Processing your Request";
+    const res = await fetch('/api/overview');  // GET request to Flask
+    const data = await res.json();
+    loader2.style.display = 'none';
+    status2.style.display = 'none';
+    const rawMarkdown = data.overview || 'No overview available.';
+    const texts_togo = marked.parse(rawMarkdown);
+    await typeMarkdown(rawMarkdown, "oscar-results", 50);
+
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = '❌ Failed to fetch overview.';
+  }
+}
+
+
+
+</script>
+</body>
+</html>
